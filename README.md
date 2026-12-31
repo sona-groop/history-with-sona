@@ -40,7 +40,11 @@ Download `AmazingHistory.apk` from the releases page on your phone and open it. 
 
 ## Install on Linux
 
-With Nix (Sona, NixOS): `nix-build`, then `result/bin/history-with-sona`.
+Arch, Debian, Ubuntu, Fedora, NixOS and Sona: download `AmazingHistory-Linux-Installer.sh` from the newest release, then run `bash AmazingHistory-Linux-Installer.sh`. It installs Amazing History with a menu entry, and asks for your password only if something is missing.
+
+The first time, it downloads the voices of Cristy and Marshall, about 200 megabytes.
+
+Or, with Nix, from the source: `nix-build`, then `result/bin/history-with-sona`.
 
 The voices run on your own computer or phone, with no internet. On Linux, if Piper is missing, eSpeak NG talks instead.
 
@@ -64,6 +68,6 @@ The courses are plain text files in `content`. The format is explained at the to
 
 ## License
 
-Copyright (C) 2026 Carol and Josh (jhdrummer3). GNU Affero General Public License, version 3 or later. See LICENSE.
+Developers: Carol and Josh (jhdrummer3). Copyright (C) 2026 Carol and Josh (jhdrummer3). GNU Affero General Public License, version 3 or later. See LICENSE.
 
 The voices: Kristin (public domain) and Joe (CC0), from rhasspy/piper-voices. VOICES.md lists the other free parts.

@@ -1,0 +1,19 @@
+#!/bin/sh
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Carol and Josh (jhdrummer3).
+# Starts Amazing History from the Linux download from GitHub. The first time it runs
+# scripts/build-linux.sh, which installs what is needed, with the voices of Cristy and
+# Marshall, and adds Amazing History to the menu. After that it starts the installed app.
+SELF=$(readlink -f "$0"); HERE=$(dirname "$SELF")
+P=${XDG_DATA_HOME:-$HOME/.local/share}/history-with-sona-program
+N=$HOME/.nix-profile/bin/history-with-sona
+same() { cmp -s "$1/www/history.js" "$HERE/www/history.js"; }     # the same version as this download
+start_installed() {
+  if [ -x "$N" ] && same "$(dirname "$(readlink -f "$N")")/../share/history-with-sona"; then exec "$N" "$@"; fi
+  if same "$P" && command -v gjs >/dev/null 2>&1; then exec gjs "$P/linux/main.js" "$@"; fi
+}
+start_installed "$@"
+echo "Setting up Amazing History. Running the Linux installer."
+bash "$HERE/scripts/build-linux.sh" && start_installed "$@"
+echo "Amazing History could not start. Run: bash \"$HERE/scripts/build-linux.sh\"" >&2
+exit 1
